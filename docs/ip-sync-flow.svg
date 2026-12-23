@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-labelledby="title desc" font-family="ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace">
+  <title id="title">cloudflare-npm-ip-sync data flow</title>
+  <desc id="desc">ip-sync reads Cloudflare IPv4 and IPv6 ranges and updates the configured Nginx Proxy Manager access list on a schedule.</desc>
+
+  <rect width="1000" height="300" rx="14" fill="#0d1117"/>
+
+  <!-- Cloudflare -->
+  <rect x="40" y="65" width="270" height="170" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="175" y="100" text-anchor="middle" fill="#e6edf3" font-size="18" font-weight="700">Cloudflare</text>
+  <text x="175" y="126" text-anchor="middle" fill="#c9d1d9" font-size="12">official IP ranges</text>
+  <rect x="70" y="145" width="210" height="30" rx="6" fill="#1f2937"/>
+  <text x="175" y="165" text-anchor="middle" fill="#c9d1d9" font-size="12">/ips-v4</text>
+  <rect x="70" y="185" width="210" height="30" rx="6" fill="#1f2937"/>
+  <text x="175" y="205" text-anchor="middle" fill="#c9d1d9" font-size="12">/ips-v6</text>
+
+  <!-- Syncer -->
+  <rect x="365" y="65" width="270" height="170" rx="10" fill="#0f2c1f" stroke="#238636" stroke-width="1.5"/>
+  <text x="500" y="100" text-anchor="middle" fill="#3fb950" font-size="19" font-weight="700">ip-sync</text>
+  <text x="500" y="133" text-anchor="middle" fill="#7ee787" font-size="13">periodic Go loop</text>
+  <text x="500" y="162" text-anchor="middle" fill="#7ee787" font-size="13">login to NPM API</text>
+  <text x="500" y="191" text-anchor="middle" fill="#7ee787" font-size="13">PUT access list</text>
+
+  <!-- NPM -->
+  <rect x="690" y="65" width="270" height="170" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="825" y="100" text-anchor="middle" fill="#e6edf3" font-size="18" font-weight="700">Nginx Proxy Manager</text>
+  <text x="825" y="126" text-anchor="middle" fill="#c9d1d9" font-size="12">access list ID</text>
+  <rect x="720" y="150" width="210" height="62" rx="8" fill="#1f2937"/>
+  <text x="825" y="175" text-anchor="middle" fill="#e6edf3" font-size="13">clients</text>
+  <text x="825" y="197" text-anchor="middle" fill="#3fb950" font-size="12">allow Cloudflare ranges</text>
+
+  <!-- connectors -->
+  <defs>
+    <marker id="blue-start" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto">
+      <polygon points="9 0, 0 3.5, 9 7" fill="#58a6ff"/>
+    </marker>
+    <marker id="blue-end" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#58a6ff"/>
+    </marker>
+    <marker id="green-start" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto">
+      <polygon points="9 0, 0 3.5, 9 7" fill="#3fb950"/>
+    </marker>
+    <marker id="green-end" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <line x1="365" y1="150" x2="310" y2="150" stroke="#58a6ff" stroke-width="1.8"
+        marker-start="url(#blue-start)" marker-end="url(#blue-end)"/>
+  <text x="337" y="132" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="700">GET</text>
+
+  <line x1="635" y1="150" x2="690" y2="150" stroke="#3fb950" stroke-width="1.8"
+        marker-start="url(#green-start)" marker-end="url(#green-end)"/>
+  <text x="662" y="132" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="700">API</text>
+</svg>
